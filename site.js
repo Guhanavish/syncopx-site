@@ -1,7 +1,6 @@
 /* Syncopx Website UI Logic
    - Dynamic release manifest hydration
    - Interactive Studio Simulator (tabs & diff drawers)
-   - One-click SHA-256 hash clipboard copy
    - Mobile navigation drawer
    - Accessible keyboard interactions
 */
@@ -12,9 +11,8 @@
   var FALLBACK = {
     version: "1.6.0",
     file: "https://github.com/Guhanavish/syncopx-site/releases/download/v1.6.0/Syncopx-1.6.0-windows.zip",
-    bytes: 165712209,
-    sha256: "e29df458d16ed94fc94f5ec77507a9c9a63621213eaaf1dbc120a18db3c83d47",
-    date: "2026-10-27"
+    bytes: 183429161,
+    date: "2026-11-27"
   };
 
   function mb(bytes) {
@@ -38,13 +36,6 @@
     document.querySelectorAll("[data-date]").forEach(function (el) {
       el.textContent = v.date;
     });
-    document.querySelectorAll("[data-sha-short]").forEach(function (el) {
-      el.textContent = String(v.sha256).slice(0, 8) + "…";
-    });
-    var hashBtn = document.getElementById("hash-btn");
-    if (hashBtn) {
-      hashBtn.dataset.full = v.sha256;
-    }
   }
 
   // Initial apply with verified fallback
@@ -57,48 +48,13 @@
       return res.json();
     })
     .then(function (manifest) {
-      if (manifest && manifest.file && manifest.sha256) {
+      if (manifest && manifest.file) {
         applyVersion(manifest);
       }
     })
     .catch(function () {
       // Fallback already applied
     });
-
-  // SHA-256 Copy Action
-  var hashBtn = document.getElementById("hash-btn");
-  var hashOk = document.getElementById("hash-ok");
-  if (hashBtn && hashOk) {
-    hashBtn.addEventListener("click", function () {
-      var sha = hashBtn.dataset.full || FALLBACK.sha256;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(sha).then(showOk, fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-
-      function showOk() {
-        hashOk.hidden = false;
-        setTimeout(function () {
-          hashOk.hidden = true;
-        }, 2200);
-      }
-
-      function fallbackCopy() {
-        var inp = document.createElement("input");
-        inp.value = sha;
-        inp.style.position = "fixed";
-        inp.style.opacity = "0";
-        document.body.appendChild(inp);
-        inp.select();
-        try {
-          document.execCommand("copy");
-          showOk();
-        } catch (e) {}
-        document.body.removeChild(inp);
-      }
-    });
-  }
 
   // Mobile Navigation Drawer Toggle
   var navToggle = document.querySelector(".nav-toggle");

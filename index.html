@@ -62,7 +62,7 @@
   <div class="boot-log">
     <div class="boot-line">&gt; syncopx --init</div>
     <div class="boot-line">&gt; loading desktop agent runtime ... ok</div>
-    <div class="boot-line">&gt; verifying sha-256 integrity [e29df458...] ... ok</div>
+    <div class="boot-line">&gt; initializing obsidian &amp; silver studio ... ok</div>
     <div class="boot-line">&gt; ready. booting studio interface.</div>
   </div>
   <span class="boot-skip">Click anywhere or press any key to skip</span>
@@ -138,20 +138,12 @@
       </a>
     </div>
 
-    <div class="hash-row">
-      <span>SHA-256:</span>
-      <button class="hash-copy-btn" id="hash-btn" type="button" title="Copy full SHA-256 hash">
-        <code data-sha-short>e29df458&hellip;</code>
-      </button>
-      <span class="hash-status" id="hash-status" role="status"></span>
-    </div>
-
     <!-- Trust row separated by hairlines -->
     <div class="trust-grid">
-      <div class="trust-item"><span class="glyph">&#10003;</span> 52/52 Tests Verified Green</div>
+      <div class="trust-item"><span class="glyph">&#10003;</span> 123 Capabilities Verified</div>
       <div class="trust-item"><span class="glyph">&#10003;</span> No Signup Required</div>
       <div class="trust-item"><span class="glyph">&#10003;</span> Windows DPAPI Encryption</div>
-      <div class="trust-item"><span class="glyph">&#10003;</span> In-App Self Updates</div>
+      <div class="trust-item"><span class="glyph">&#10003;</span> Native Tauri Desktop App</div>
     </div>
 
     <!-- Large App Window Mockup (pure HTML/CSS) -->
@@ -298,26 +290,26 @@
     <p style="color:var(--text-dim);max-width:680px">Syncopx bridges high-level AI reasoning directly with low-level Windows OS primitives: terminal execution, visual OCR, background scheduling, and local privacy.</p>
 
     <div class="bento-grid">
-      <!-- Card 01: Horizontal Tabs -->
+      <!-- Card 01: Obsidian & Silver Tauri Studio -->
       <article class="bento-card col-8">
         <span class="card-num">01 / 06</span>
         <div class="micro-visual">
-          <code>[Tab: Fix Auth &times;] [Tab: Ollama &times;] [+] &mdash;&gt; 160ms Slide</code>
+          <code>[Workbench: File Review &middot; Artifacts &middot; Plan] &mdash;&gt; Obsidian &amp; Silver</code>
         </div>
-        <h3>Unified Horizontal Tabs &amp; Frameless Studio</h3>
-        <p>Switch between conversations seamlessly with horizontal tabs right in the title bar &mdash; the Syncopx way. Features a smooth 160ms slide-out Sessions Drawer (Ctrl+B), Task Inspector dock (Ctrl+J), per-chat scoped project directories, and distraction-free Focus Mode (F11).</p>
-        <div class="card-tags">Ctrl+Tab cycling &middot; 160ms OutCubic easing &middot; Focus Mode (F11)</div>
+        <h3>Obsidian &amp; Silver Tauri Desktop Studio</h3>
+        <p>Native Rust/WebView2 desktop workspace with slide-out Sessions Drawer (Ctrl+B), Live Workbench (one-click Approve/Decline File Review diffs, Artifacts browser, Plan Scratchpad), Inspector Dock (Activity, Tasks, Usage, Remote), and Focus Mode (F11).</p>
+        <div class="card-tags">Tauri Native Shell &middot; Live File Review &middot; Focus Mode (F11)</div>
       </article>
 
-      <!-- Card 02: Model Context Protocol -->
+      <!-- Card 02: MCP, Subagents & Automation -->
       <article class="bento-card col-4">
         <span class="card-num">02 / 06</span>
         <div class="micro-visual">
           <code>{"jsonrpc":"2.0","method":"tools/call"}</code>
         </div>
-        <h3>Model Context Protocol (MCP)</h3>
-        <p>Native client support for external MCP servers over standard JSON-RPC 2.0 stdio protocol. Connect database inspectors, filesystem bridges, and custom developer tools dynamically to your agent loop.</p>
-        <div class="card-tags">JSON-RPC 2.0 stdio &middot; External Tool Discovery</div>
+        <h3>MCP, Subagents, Hooks &amp; Cron</h3>
+        <p>Native Model Context Protocol (MCP) client over JSON-RPC 2.0 stdio, custom Specialist Subagents, User Slash Commands, Event Hooks &amp; Extensions, Programs &amp; Services, and recurring Schedules &amp; Cron.</p>
+        <div class="card-tags">JSON-RPC 2.0 MCP &middot; Subagents &middot; Cron</div>
       </article>
 
       <!-- Card 03: Whistle STT -->
@@ -327,30 +319,30 @@
           <code>&mid;&boxv;&mid;&boxv;&mid;&boxv;&mid; [VAD: Speech Detected &rarr; Cut TTS]</code>
         </div>
         <h3>Two-Way Voice &amp; Whistle STT</h3>
-        <p>Continuous hands-free conversation powered by Cactus Compute Whistle ASR running locally on CPU. Instant barge-in speech interruption cuts speech synthesis playback the millisecond you start talking.</p>
-        <div class="card-tags">&lt; 1s CPU Latency &middot; Barge-In Interruption &middot; VAD</div>
+        <p>Continuous hands-free conversation powered by Cactus Compute Whistle ASR running locally on CPU. Automatic audio ducking and instant barge-in speech interruption cut TTS playback the millisecond you start talking.</p>
+        <div class="card-tags">&lt; 1s CPU Latency &middot; Audio Ducking &middot; Barge-In</div>
       </article>
 
-      <!-- Card 04: Screen OCR & Vision -->
+      <!-- Card 04: Point Capture, Vision & Snippet Runner -->
       <article class="bento-card col-4">
         <span class="card-num">04 / 06</span>
         <div class="micro-visual">
-          <code>[SCAN: Win32 HWND 0x004F2 &rarr; OCR OK]</code>
+          <code>[Alt+P: Point Capture &rarr; Attach] &middot; [Run Snippet: Exit 0]</code>
         </div>
-        <h3>Computer Vision &amp; Desktop OCR</h3>
-        <p>Inspect real native Windows applications: Settings, Word, installation wizards, and modal dialogs. Coordinates human-like clicks and keyboard shortcuts with zero browser automation.</p>
-        <div class="card-tags">Native App Navigation &middot; Local OCR Parsing</div>
+        <h3>Point Capture, Vision &amp; Snippet Runner</h3>
+        <p>Instant DPI-aware screen region capture (Alt+P), Win32 native UI inspection &amp; OCR, and interactive in-chat Snippet Runner (Python, JS, PowerShell, Bash) with live stdout/stderr and process-tree cancellation.</p>
+        <div class="card-tags">Alt+P Point Capture &middot; Live Snippet Runner &middot; OCR</div>
       </article>
 
-      <!-- Card 05: DPAPI & Safety -->
+      <!-- Card 05: DPAPI, Safety & Rewind -->
       <article class="bento-card col-4">
         <span class="card-num">05 / 06</span>
         <div class="micro-visual">
-          <code>[CryptProtectData() &rarr; DPAPI SEALED]</code>
+          <code>[CryptProtectData() &rarr; DPAPI] &middot; [Checkpoint Rewind]</code>
         </div>
-        <h3>Windows DPAPI &amp; Safety Profiles</h3>
-        <p>Choose from Safe, Balanced, Unleashed, or Custom security profiles. Enforce strict allowedDirs filesystem boundaries with fail-closed protection and local DPAPI hardware key encryption.</p>
-        <div class="card-tags">Hardware DPAPI &middot; allowedDirs Sandbox &middot; Zero Telemetry</div>
+        <h3>Windows DPAPI, Safety &amp; Rewind</h3>
+        <p>Safe, Balanced, and Unleashed security profiles with strict allowedDirs sandboxing, Protected Text &amp; Paragraph Revision invariants, Session-Bound Checkpoints &amp; Rewind, and local DPAPI hardware encryption.</p>
+        <div class="card-tags">Hardware DPAPI &middot; Protected Text &middot; Checkpoints</div>
       </article>
 
       <!-- Card 06: Web Remote (Wide) -->
@@ -380,7 +372,7 @@
         <div class="step-node active">
           <div class="step-dot" aria-hidden="true"></div>
           <div class="step-title">01 &middot; Download the ZIP</div>
-          <p class="step-desc">One self-contained ~165 MB package, hash-verified and cryptographically signed. Extract it to any folder on your machine.</p>
+          <p class="step-desc">One self-contained desktop package. Extract it to any folder on your machine.</p>
         </div>
 
         <div class="step-node active">
@@ -403,13 +395,13 @@
           <span>&boxur;&minus;&minus; HKCU\Software\Syncopx (InstallDir, Version)</span>
           <span>&boxur;&minus;&minus; HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Syncopx</span>
           <span>&boxur;&minus;&minus; Start Menu (+ optional Desktop shortcut)</span>
-          <span>&boxur;&minus;&minus; In-app self-updater (SHA-256 validation)</span>
+          <span>&boxur;&minus;&minus; In-app self-updater (manifest validation)</span>
           <span style="color:var(--text-dim);margin-top:0.6rem">Uninstall anytime by running Uninstall.bat &mdash; it cleanly purges all registry keys and application files.</span>
         </div>
 
         <div class="smartscreen-box">
           <h4>About Windows SmartScreen</h4>
-          <p>Syncopx is distributed directly by an independent developer without paying for corporate code-signing certificates. Windows may show &ldquo;Windows protected your PC&rdquo;; click <strong>More info &rarr; Run anyway</strong>. Verify the ZIP against the published SHA-256 first.</p>
+          <p>Syncopx is distributed directly by an independent developer without paying for corporate code-signing certificates. Windows may show &ldquo;Windows protected your PC&rdquo;; click <strong>More info &rarr; Run anyway</strong>.</p>
         </div>
       </div>
     </div>
@@ -646,7 +638,7 @@
         </button>
         <div class="faq-panel">
           <div class="faq-panel-inner">
-            Syncopx includes built-in in-app auto-updating. Click <strong>Check for Updates</strong> in the overflow menu, run <code>/update</code> in chat, or open <strong>Settings &rarr; Updates</strong> to query the release manifest, download updates with SHA-256 verification, and apply them on restart. Your chats, notes, and keys are always preserved.
+            Syncopx includes built-in in-app auto-updating. Click <strong>Check for Updates</strong> in the overflow menu, run <code>/update</code> in chat, or open <strong>Settings &rarr; Advanced</strong> to query the release manifest, download updates cleanly, and apply them on restart. Your chats, notes, and keys are always preserved.
           </div>
         </div>
       </div>
@@ -681,7 +673,7 @@
         <div class="dl-progress-bar" aria-hidden="true"></div>
       </a>
 
-      <p style="margin-top:1.4rem;font-family:var(--mono);font-size:12px;color:var(--text-dim)">Syncopx <span data-ver-plain>1.6.0</span> &middot; Release Date: <span data-date>2026-10-27</span></p>
+      <p style="margin-top:1.4rem;font-family:var(--mono);font-size:12px;color:var(--text-dim)">Syncopx <span data-ver-plain>1.6.0</span> &middot; Release Date: <span data-date>2026-11-27</span></p>
     </div>
   </section>
 </main>

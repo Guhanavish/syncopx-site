@@ -1,12 +1,12 @@
 # Syncopx — Autonomous Agentic Desktop Assistant for Windows
 
-Live site: **https://syncopx.vercel.app/** · Download (1.6.0 ZIP, no admin): **https://github.com/Guhanavish/syncopx-site/releases/download/v1.6.0/Syncopx-1.6.0-windows.zip** · SHA-256: `e29df458d16ed94fc94f5ec77507a9c9a63621213eaaf1dbc120a18db3c83d47`
+Live site: **https://syncopx.vercel.app/** · Download (1.6.0 ZIP, no admin): **https://github.com/Guhanavish/syncopx-site/releases/download/v1.6.0/Syncopx-1.6.0-windows.zip**
 
 Static download site for Syncopx, the autonomous agentic desktop AI assistant for Windows 10/11. Multi-step task subagents, real-time voice conversation, screen vision, files, programs, terminal execution, remote automation API, and in-app self-updates — zero signup, bring your own AI key or run 100% offline with Ollama.
 
 ## What this is
 
-This repo hosts the public download site for Syncopx. Native static HTML/CSS/JS, no framework, no build step — deployed directly to Vercel. Download buttons, size, hash, and version update themselves from `downloads/version.json` with baked-in fallback values.
+This repo hosts the public download site for Syncopx. Native static HTML/CSS/JS, no framework, no build step — deployed directly to Vercel. Download buttons, size, and version update themselves from `downloads/version.json` with baked-in fallback values.
 
 ## Features (of the app)
 
@@ -21,7 +21,7 @@ This repo hosts the public download site for Syncopx. Native static HTML/CSS/JS,
 - **Code & Local Program Library**: Generates complete multi-file projects, Python scripts, and tools. Built-in Program Library for one-click launches and recurring scheduled automation.
 - **Keyboard-First Studio & Slash Commands**: Borderless agent studio window. Universal shortcuts (`Ctrl+K`, `Enter`, `Ctrl+L`, `Ctrl+Tab`, `Ctrl+B`, `Ctrl+J`, `Ctrl+Shift+P`, `F11`, `Esc`) and inline `/commands` (`/model`, `/provider`, `/tokens`, `/cost`, `/clear`, `/new`, `/help`).
 - **Safety, Privacy & Live Cost Accounting**: Live token counters, exact USD billing estimates, and per-chat + daily time tracking in TaskStore. API keys encrypted locally with Windows DPAPI. Zero telemetry.
-- **Built-in Auto-Updates**: In-app one-click update checks directly against `version.json` with SHA-256 verification and atomic restart installation.
+- **Built-in Auto-Updates**: In-app one-click update checks directly against `version.json` and atomic restart installation.
 
 ## Features (of the site)
 
@@ -33,7 +33,7 @@ This repo hosts the public download site for Syncopx. Native static HTML/CSS/JS,
 ## How it works
 
 1. Visitor clicks Download → serves the versioned ZIP from GitHub Releases.
-2. `site.js` fetches `downloads/version.json` (`no-store`) and refreshes buttons/size/hash; on `file://` or offline it keeps baked-in fallback values.
+2. `site.js` fetches `downloads/version.json` (`no-store`) and refreshes buttons/size/version; on `file://` or offline it keeps baked-in fallback values.
 3. Installer (`Install-Syncopx.bat` inside the ZIP) copies the app to `%LOCALAPPDATA%\Syncopx`, adds Start Menu/Desktop shortcuts, sets up verified autostart with boot diagnostics.
 4. Installed apps check `downloads/version.json` automatically in Settings to download and apply future updates seamlessly.
 
@@ -56,7 +56,7 @@ python -m http.server 8931
 
 | File | Purpose |
 |---|---|
-| `downloads/version.json` | Release metadata (version, file URL, bytes, SHA-256, date, notes, requires). Single source of truth. |
+| `downloads/version.json` | Release metadata (version, file URL, bytes, date, notes, requires). Single source of truth. |
 | `vercel.json` | Security headers (CSP, frame deny, nosniff, referrer, permissions) + cache rules. |
 | `robots.txt` / `sitemap.xml` | Crawl rules + absolute page list. |
 

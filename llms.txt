@@ -14,7 +14,7 @@ and tracks live token/cost and per-chat time.
 - FAQ: https://syncopx.vercel.app/#faq
 - Terms: https://syncopx.vercel.app/terms.html
 - Privacy: https://syncopx.vercel.app/privacy.html
-- Current version metadata (v1.6.0, size, SHA-256): https://syncopx.vercel.app/downloads/version.json
+- Current version metadata (v1.6.0, size, release notes): https://syncopx.vercel.app/downloads/version.json
 
 API keys are encrypted on the user's PC with Windows DPAPI. Zero accounts, zero tracking, no bundled keys.
 Safety Profiles (Safe, Balanced, Unleashed) with allowedDirs scoping and fail-closed headless security.

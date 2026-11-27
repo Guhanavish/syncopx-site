@@ -5,7 +5,7 @@
 - Desktop site handled separately; this rebuild targets the website only.
 - Native static HTML/CSS/JS. No React, no Cloudflare, no demo.
 - Preserved untouched: `downloads/version.json` wiring, known release URLs and
-  SHA-256, SEO kit (canonical, OG, JSON-LD, sitemap, llms.txt, robots),
+  SEO kit (canonical, OG, JSON-LD, sitemap, llms.txt, robots),
   legal pages and security headers.
 - Brand: graphite `#091014` / `#101A1F`, mint `#58D6C2`, JetBrains Mono + IBM
   Plex Sans. Flat surfaces, 1px hairline borders, no gradients, no glows.
@@ -73,7 +73,6 @@ gated by `prefers-reduced-motion`; touch targets ≥44px; contrast ≥4.5:1.
 | work. No signup. You bring the key.    |
 |                                        |
 | [ ███ DOWNLOAD ZIP · 155 MB ]          |
-| [ SHA-256 d3fbbb91… (copy) ]           |
 |                                        |
 | | ILLUSTRATIVE WORKFLOW (flat panel) | |
 | | 1 type/voice  →  2 confirm  →      | |
@@ -128,7 +127,7 @@ gated by `prefers-reduced-motion`; touch targets ≥44px; contrast ≥4.5:1.
 |                            |  | 3 steps + logo  |                |
 | [ ███ DOWNLOAD ZIP ·155MB] |  | docked top-left |                |
 | No signup · no bundled     |  |                 |                |
-| keys · SHA-256 d3fbbb91…   |  |                 |                |
+| keys · Windows DPAPI       |  |                 |                |
 |------------------------------------------------------------------|
 | WHAT IT DOES            ONE STUDIO. THE WHOLE MACHINE.            |
 | | 01 voice (span 7)      | | 02 screen (span 5)  |                |

@@ -4,9 +4,7 @@
   "channel": "stable",
   "file": "https://github.com/Guhanavish/syncopx-site/releases/download/v1.6.0/Syncopx-1.6.0-windows.zip",
   "bytes": 183429161,
-  "sha256": "04ffb2c2f3f672591ae374160924881b98be154bb00da1e2f86628b183d420ec",
-  "date": "2026-11-19",
-  "notes": "Rebuilt desktop shell: an editorial transcript with collapsible tool traces, one composer, a task inspector, full-page settings with search, and Paper/Carbon themes that follow Windows. Window geometry, open docks and dock widths are remembered. Signed, incremental updates and one-click rollback are unchanged; no new dependencies.",
-  "requires": "Windows 10/11 64-bit, no admin, ~500 MB free",
-  "signature": "Vtty0C4S+5zmEXXlqmxqygCfeYHCj1J6dgIydZZ5PyiMraYMg1ziwqE6t489Gyvvb3y4nNIPFqk74Eue8Sf87szdJ6D9eFwrph3GbIcMjKAULkBinBkYfhR8RIWD2tlclENtK2L4blVVENpK4YjFWeXARBMia8bgUGQeR9xa/BtO5xUTKjYXTKVOOlEhXrwDqwzuo+960SrRH7iSbXsj7j3M/JGkbGNoEMP49ySlqqMaQQz+TQVdqVK7PcHbNEXKXzTf9hYorqBET058ISckxRR2fCRaMaxfkvGBsZH85vG8c1nDYuyqsb4+WU320n43HrVJG/89JbpzGeLF8k/XQg=="
+  "date": "2026-11-27",
+  "notes": "Obsidian & Silver Tauri Desktop Studio: 123 verified capabilities including Live Workbench (File Review diffs, Artifacts, Plan Scratchpad), Point Capture (Alt+P), Interactive Snippet Runner, Session-Bound Checkpoints & Rewind, Protected Text & Paragraph Revision invariants, Provider Base URL auto-identification with persistent API keys, and buttonised anchored menus.",
+  "requires": "Windows 10/11 64-bit, no admin, ~500 MB free"
 }

@@ -17,9 +17,8 @@
   var FALLBACK = {
     version: "1.6.0",
     file: "https://github.com/Guhanavish/syncopx-site/releases/download/v1.6.0/Syncopx-1.6.0-windows.zip",
-    bytes: 165712209,
-    sha256: "e29df458d16ed94fc94f5ec77507a9c9a63621213eaaf1dbc120a18db3c83d47",
-    date: "2026-10-27"
+    bytes: 183429161,
+    date: "2026-11-27"
   };
 
   /* --------------------------------------------------------------------------
@@ -93,49 +92,14 @@
     document.querySelectorAll("[data-date]").forEach(function (el) {
       el.textContent = v.date;
     });
-    document.querySelectorAll("[data-sha-short]").forEach(function (el) {
-      el.textContent = String(v.sha256).slice(0, 8) + "…";
-    });
-    var hashBtn = document.getElementById("hash-btn");
-    if (hashBtn) {
-      hashBtn.dataset.full = v.sha256;
-    }
   }
 
   applyVersion(FALLBACK);
 
   fetch("downloads/version.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (m) { if (m && m.file && m.sha256) applyVersion(m); })
+    .then(function (m) { if (m && m.file) applyVersion(m); })
     .catch(function () {});
-
-  // SHA-256 Copy
-  var hashBtn = document.getElementById("hash-btn");
-  var hashStatus = document.getElementById("hash-status");
-  if (hashBtn && hashStatus) {
-    hashBtn.addEventListener("click", function () {
-      var sha = hashBtn.dataset.full || FALLBACK.sha256;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(sha).then(notify, fallback);
-      } else {
-        fallback();
-      }
-      function notify() {
-        hashStatus.textContent = "✓ copied";
-        setTimeout(function () { hashStatus.textContent = ""; }, 2200);
-      }
-      function fallback() {
-        var inp = document.createElement("input");
-        inp.value = sha;
-        inp.style.position = "fixed";
-        inp.style.opacity = "0";
-        document.body.appendChild(inp);
-        inp.select();
-        try { document.execCommand("copy"); notify(); } catch (e) {}
-        document.body.removeChild(inp);
-      }
-    });
-  }
 
   /* --------------------------------------------------------------------------
      3. DOWNLOAD-AS-AGENT TERMINAL SEQUENCE
@@ -156,8 +120,8 @@
       var steps = [
         { pct: 25, msg: "> resolving release v1.6.0" },
         { pct: 60, msg: "> fetching Syncopx-1.6.0-windows.zip" },
-        { pct: 88, msg: "> verifying SHA-256 integrity" },
-        { pct: 100, msg: "✓ verification passed. starting download..." }
+        { pct: 88, msg: "> preparing secure package stream" },
+        { pct: 100, msg: "✓ ready. starting download..." }
       ];
       var stepIdx = 0;
 
